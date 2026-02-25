@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<style>
+    body { font-family: 'Poppins', sans-serif; background: #0f0c29; background: linear-gradient(to right, #24243e, #302b63, #0f0c29); color: white; padding: 20px; text-align: center; }
+    .main-box { max-width: 500px; margin: auto; background: rgba(0, 0, 0, 0.8); padding: 25px; border-radius: 20px; border: 2px solid #00f2fe; box-shadow: 0 0 25px #00f2fe; }
+    h1 { color: #00f2fe; font-size: 24px; text-shadow: 2px 2px #ff0055; }
+    .badge { background: #ff0055; color: white; padding: 5px 10px; border-radius: 5px; font-size: 12px; font-weight: bold; }
+    input { width: 85%; padding: 15px; margin-top: 20px; border-radius: 10px; border: none; outline: none; font-size: 16px; background: #eee; color: #333; }
+    button { width: 90%; padding: 15px; margin-top: 15px; background: #00f2fe; border: none; border-radius: 10px; cursor: pointer; font-size: 18px; font-weight: bold; color: #000; transition: 0.4s; }
+    button:hover { background: #ff0055; color: white; transform: scale(1.05); }
+    
+    #resultArea { margin-top: 30px; display: none; animation: fadeIn 1s; }
+    .card { background: #1a1a1a; padding: 15px; border-radius: 10px; margin-bottom: 10px; border-left: 6px solid #ff0055; text-align: left; }
+    .val { float: right; color: #00f2fe; font-weight: bold; font-size: 20px; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+</style>
+</head>
+<body>
+
+<div class="main-box">
+    <span class="badge">FREE FIRE 2026 UPDATE</span>
+    <h1>200% SENSI FINDER</h1>
+    <p>আপনার ফোনের নাম বা ব্র্যান্ড লিখুন</p>
+    
+    <input type="text" id="phoneModel" placeholder="Ex: Vivo Y21, Samsung A50, iPhone...">
+    <button onclick="generateSensi()">GET BEST SETTINGS</button>
+
+    <div id="resultArea">
+        <h3 id="displayModel" style="color: #ff0055;"></h3>
+        <div class="card">General <span class="val" id="v1">0</span></div>
+        <div class="card">Red Dot <span class="val" id="v2">0</span></div>
+        <div class="card">2x Scope <span class="val" id="v3">0</span></div>
+        <div class="card">4x Scope <span class="val" id="v4">0</span></div>
+        <div class="card">DPI (Safety) <span class="val" id="v5">0</span></div>
+        <p style="font-size: 13px; color: #aaa;">* ২০২৬ আপডেটে ২০০ সেন্সিটিভিটি অন করে ট্রেনিং করুন।</p>
+    </div>
+</div>
+
+<script>
+function generateSensi() {
+    let model = document.getElementById('phoneModel').value;
+    if(model === "") { alert("দয়া করে ফোনের নাম লিখুন!"); return; }
+
+    document.getElementById('displayModel').innerText = "Settings for: " + model;
+    
+    // ২০০ সেন্সিটিভিটি অনুযায়ী প্রো-লেভেল ক্যালকুলেশন
+    let gen = Math.floor(Math.random() * (200 - 185 + 1)) + 185; // 185-200 এর মধ্যে
+    let red = Math.floor(Math.random() * (195 - 170 + 1)) + 170; // 170-195 এর মধ্যে
+    let x2 = Math.floor(Math.random() * (180 - 150 + 1)) + 150;
+    let x4 = Math.floor(Math.random() * (170 - 140 + 1)) + 140;
+    let dpi = Math.floor(Math.random() * (480 - 410 + 1)) + 410;
+
+    // আইফোনের জন্য একটু আলাদা লজিক
+    if(model.toLowerCase().includes("iphone")) {
+        gen = 180; red = 165; dpi = "Default";
+    }
+
+    document.getElementById('v1').innerText = gen;
+    document.getElementById('v2').innerText = red;
+    document.getElementById('v3').innerText = x2;
+    document.getElementById('v4').innerText = x4;
+    document.getElementById('v5').innerText = dpi;
+
+    document.getElementById('resultArea').style.display = "block";
+}
+</script>
+
+</body>
+</html>
